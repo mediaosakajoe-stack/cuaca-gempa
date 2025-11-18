@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Pembelajaran Cuaca - Robi</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=60') 
+                    center/cover fixed no-repeat;
+        color: #fff;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+    }
+
+    .card {
+        background: rgba(0,0,0,0.45);
+        padding: 18px;
+        margin: 15px;
+        border-radius: 12px;
+        backdrop-filter: blur(4px);
+    }
+
+    h2, h3 {
+        margin-top: 0;
+    }
+
+    .map-img {
+        width: 100%;
+        border-radius: 10px;
+        margin-top: 10px;
+    }
+
+    canvas {
+        width: 100%;
+        height: 220px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 10px;
+    }
+
+    footer {
+        margin: 20px 0;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.9;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Musik Alam -->
+<audio src="https://www.fesliyanstudios.com/play-mp3/387" autoplay loop hidden></audio>
+
+<div class="card">
+    <h2>Media Pembelajaran Cuaca</h2>
+    <p>Belajar cuaca dengan suasana alam 🌿.</p>
+</div>
+
+<div class="card">
+    <h3>Peta & Posisi</h3>
+    <img class="map-img" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=60" alt="Peta Alam">
+    <p><b>Koordinat:</b> - , -</p>
+</div>
+
+<div class="card">
+    <h3>Grafik Prediksi 3 Hari (Simulasi)</h3>
+    <canvas id="chart"></canvas>
+</div>
+
+<div class="card">
+    <h3>Edukasi Cuaca</h3>
+    <ul>
+        <li>Awan gelap menandakan hujan akan turun.</li>
+        <li>Angin kencang = potensi badai.</li>
+        <li>Cuaca panas ekstrem sering terjadi saat musim kemarau panjang.</li>
+    </ul>
+</div>
+
+<footer>
+    Oleh Arta dan Robi — SMAN Kabuh || 2025
+</footer>
+
+<script>
+// === Grafik Sederhana Offline ===
+const canvas = document.getElementById("chart");
+const ctx = canvas.getContext("2d");
+
+let suhu = [29, 30, 31, 33, 32, 31, 30, 29]; // Suhu simulasi (offline)
+
+ctx.beginPath();
+ctx.moveTo(20, 200 - suhu[0] * 4);
+
+for (let i = 1; i < suhu.length; i++) {
+    ctx.lineTo(20 + i * 40, 200 - suhu[i] * 4);
+}
+
+ctx.strokeStyle = "white";
+ctx.lineWidth = 3;
+ctx.stroke();
+</script>
+
+</body>
+</html>
